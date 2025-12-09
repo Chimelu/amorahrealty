@@ -79,7 +79,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-br from-primary-black/50 via-black/40 to-primary-black/50"></div>
       
       {/* Content */}
-      <div className="relative z-10 h-full flex items-center justify-center pt-40 md:pt-32">
+      <div className="relative z-10 h-full flex items-center justify-center pt-48 md:pt-32">
         <div className="text-center px-4">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
             <span className="text-white">Welcome to </span>

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-primary-black">
@@ -14,6 +16,22 @@ export default function ContactPage() {
       </div>
 
       <div className="container mx-auto px-4 py-16">
+        {/* Contact Image Banner */}
+        <div className="mb-12">
+          <div className="relative w-full h-auto max-w-4xl mx-auto rounded-lg overflow-hidden border border-gray-800">
+            <Image
+              src="/assests/contactusamorah.png"
+              alt="Contact Amorah Realty"
+              width={1200}
+              height={600}
+              quality={100}
+              unoptimized
+              className="w-full h-auto object-contain"
+              priority
+            />
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-gray-900 rounded-lg shadow-lg p-8 border border-gray-800">
             <h2 className="text-2xl font-bold mb-6 text-white">Get In Touch</h2>

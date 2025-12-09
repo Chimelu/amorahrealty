@@ -46,7 +46,7 @@ export default function Navbar() {
   }, [isMobileMenuOpen]);
 
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+    setIsMobileMenuOpen((prev) => !prev);
   };
 
   const closeMobileMenu = () => {
@@ -70,14 +70,15 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className={`flex items-center ${isHomePage && !isScrolled && mounted ? "md:mt-0 mt-4" : ""}`}>
+          <Link href="/" className="flex items-center md:mt-0 mt-4">
             <Image
               src="/assests/amorahlogo.jpg"
               alt="Amorah Realty Logo"
-              width={150}
-              height={50}
-              className="h-10 md:h-12 w-auto object-contain"
+              width={250}
+              height={100}
+              className="h-16 md:h-20 lg:h-24 w-auto object-contain"
               priority
+              unoptimized
             />
           </Link>
           
@@ -116,26 +117,16 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            onClick={toggleMobileMenu}
-            className={`md:hidden text-white focus:outline-none ${isHomePage && !isScrolled && mounted ? "mt-4" : "mt-2"}`}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? (
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            ) : (
+          {!isMobileMenuOpen && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleMobileMenu();
+              }}
+              className="md:hidden text-white focus:outline-none mt-4 z-[110] relative"
+              aria-label="Toggle menu"
+              type="button"
+            >
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -149,24 +140,25 @@ export default function Navbar() {
                   d="M4 6h16M4 12h16M4 18h16"
                 />
               </svg>
-            )}
-          </button>
+            </button>
+          )}
         </div>
       </div>
 
       {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="md:hidden fixed inset-0 bg-black/50 z-40"
-          onClick={closeMobileMenu}
-        />
-      )}
+      <div
+        className={`md:hidden fixed inset-0 bg-black/50 transition-opacity duration-300 ${
+          isMobileMenuOpen ? "opacity-100 z-[90]" : "opacity-0 z-[-1] pointer-events-none"
+        }`}
+        onClick={closeMobileMenu}
+      />
 
       {/* Mobile Menu Sidebar */}
       <div
-        className={`md:hidden fixed top-0 right-0 h-full w-64 bg-primary-black z-50 transform transition-transform duration-300 ease-in-out ${
+        className={`md:hidden fixed top-0 right-0 h-screen w-64 bg-primary-black z-[100] transform transition-transform duration-300 ease-in-out ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-        } shadow-2xl`}
+        } shadow-2xl overflow-y-auto`}
+        style={{ maxHeight: '100vh' }}
       >
         <div className="flex flex-col h-full">
           {/* Menu Header */}

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function SellPage() {
   return (
     <main className="min-h-screen bg-primary-black">
@@ -14,6 +16,19 @@ export default function SellPage() {
       </div>
 
       <div className="container mx-auto px-4 py-16">
+        {/* Promotional Flyer */}
+        <div className="mb-12">
+          <div className="relative w-full h-auto max-w-5xl mx-auto rounded-lg overflow-hidden border border-gray-800 shadow-2xl">
+            <Image
+              src="/assests/amorahceoflyer.jpg"
+              alt="Turn Properties Into Instant Cash Machines - Earn money weekly and monthly"
+              width={1200}
+              height={600}
+              className="w-full h-auto object-contain"
+              priority
+            />
+          </div>
+        </div>
         <div className="max-w-3xl mx-auto bg-gray-900 rounded-lg shadow-lg p-8 border border-gray-800">
           <h2 className="text-3xl font-bold mb-6 text-white">
             List Your Property With Us

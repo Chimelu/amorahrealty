@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface Property {
   id: number;
@@ -294,9 +295,10 @@ export default function BuyPage() {
             <div className={viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" : "space-y-6"}>
               {filteredProperties.map((property) => (
                 viewMode === "grid" ? (
-                  <div
+                  <Link
                     key={property.id}
-                    className="bg-gray-900 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow group border border-gray-800"
+                    href={`/property/${property.id}`}
+                    className="bg-gray-900 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow group border border-gray-800 block"
                   >
                     <div className="relative h-64 w-full">
                       <Image
@@ -343,7 +345,7 @@ export default function BuyPage() {
                         {property.price}
                       </p>
                     </div>
-                  </div>
+                  </Link>
                 ) : (
                   <div
                     key={property.id}
@@ -396,9 +398,12 @@ export default function BuyPage() {
                         <p className="text-primary-gold text-xl md:text-2xl font-bold">
                           {property.price}
                         </p>
-                        <button className="bg-primary-gold hover:bg-yellow-600 text-primary-black px-4 md:px-6 py-2 rounded-lg font-semibold transition-colors text-sm md:text-base w-full sm:w-auto">
+                        <Link
+                          href={`/property/${property.id}`}
+                          className="bg-primary-gold hover:bg-yellow-600 text-primary-black px-4 md:px-6 py-2 rounded-lg font-semibold transition-colors text-sm md:text-base w-full sm:w-auto inline-block text-center"
+                        >
                           View Details
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   </div>
